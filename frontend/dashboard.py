@@ -6,6 +6,7 @@ from database.connection import SessionLocal
 from database.models import Alert
 from frontend.alert_panel import render_alert_panel
 from frontend.hcp_profile import render_hcp_profile
+from frontend.scroll_helper import scroll_to_top_if_view_changed
 
 
 def load_alerts():
@@ -50,44 +51,50 @@ def load_alerts():
 
 def render_dashboard():
 
-    # Initialize navigation state
     if "selected_alert_id" not in st.session_state:
         st.session_state["selected_alert_id"] = None
 
     if "show_hcp_profile" not in st.session_state:
         st.session_state["show_hcp_profile"] = False
 
-    # PAGE 1: HCP 360 Profile
+    # PAGE 1: HCP 360 PROFILE
     if st.session_state["show_hcp_profile"]:
 
         doctor_id = st.session_state.get("selected_doctor_id")
 
         if doctor_id is not None:
+            scroll_to_top_if_view_changed(f"hcp_profile_{doctor_id}")
             render_hcp_profile(doctor_id)
         else:
+            scroll_to_top_if_view_changed("hcp_profile_unavailable")
             st.error("Doctor information is unavailable.")
 
         return
 
-    # PAGE 2: Selected Alert Panel
+    # PAGE 2: SELECTED ALERT PANEL
     selected_alert_id = st.session_state.get("selected_alert_id")
 
     if selected_alert_id is not None:
+
+        scroll_to_top_if_view_changed(
+            f"alert_panel_{selected_alert_id}"
+        )
+
         render_alert_panel(selected_alert_id)
         return
 
-    # PAGE 3: Home Dashboard
+    # PAGE 3: HOME DASHBOARD
+    scroll_to_top_if_view_changed("dashboard")
+
     st.title("MedConnect – AI Alert Assistant")
     st.caption("Medical Representative CRM Alert Dashboard")
 
     alerts = load_alerts()
 
     total_alerts = len(alerts)
-
     completed_alerts = sum(
         1 for alert in alerts if alert["is_done"]
     )
-
     open_alerts = total_alerts - completed_alerts
 
     col1, col2, col3 = st.columns(3)
