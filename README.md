@@ -123,8 +123,7 @@ No real patient or doctor data should be used.
 ### Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd MedConnect_AI_Alert_Assistant
+git clone https://github.com/nithyadevendiran15-droid/MedConnect-AI-Alert-Assistant.gitcd MedConnect_AI_Alert_Assistant
 ```
 
 ### Create a virtual environment
