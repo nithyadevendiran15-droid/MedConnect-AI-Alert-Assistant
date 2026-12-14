@@ -1,0 +1,72 @@
+# MEDCONNECT – AI ALERT ASSISTANT
+## AUTOMATED TEST REPORT
+
+**Project:** MedConnect – AI Alert Assistant  
+**Testing Framework:** Pytest  
+**Test Date:** 14 December 2026
+
+### 1. TEST SUMMARY
+
+- Total automated tests: 14
+- Passed: 14
+- Failed: 0
+
+**Overall Result: ALL AUTOMATED TESTS PASSED**
+
+### 2. TEST AREAS
+
+**Confidence Assessment**
+- High confidence with multiple recent records.
+- Medium confidence with one recent record.
+- Low confidence with outdated or missing records.
+- Low confidence when conflicting evidence is detected.
+
+**AI Response Validation**
+- Valid AI response.
+- Missing required fields.
+- Invalid confidence value.
+- Insufficient suggested actions.
+
+**AI Error Handling**
+- Malformed JSON response.
+- API timeout propagation.
+
+**Follow-up Chat**
+- Separate conversation keys for different alerts.
+- Reuse of the same conversation key for the same alert.
+
+**Database**
+- Marking an alert as completed.
+- Verifying that completion status persists after reopening the database session.
+
+### 3. MANUAL APPLICATION VERIFICATION
+
+The following application behaviours were manually checked:
+
+- Home dashboard displays CRM alerts.
+- Alert panel displays the selected CRM information.
+- AI explanation generation works through OpenRouter.
+- HCP 360 profile navigation works.
+- Returning from HCP 360 preserves the selected alert.
+- Follow-up questions receive AI responses.
+- Conversations are isolated by alert.
+- Mark as Done updates the dashboard and database.
+- Repeated AI explanation generation works.
+- Loading indicator appears during AI generation.
+- Error screen was successfully tested using an invalid API key.
+- Normal AI generation worked again after restoring the application environment.
+
+### 4. KNOWN LIMITATIONS
+
+- Confidence assessment needs stronger verification of whether supporting records are directly relevant to the alert.
+- Follow-up history is stored in Streamlit session state and is not persistent across application restarts.
+- Scroll positioning during navigation needs UI improvement.
+- Automated UI-level error and retry tests have not yet been added.
+
+### 5. FINAL RESULT
+
+All 14 automated tests passed successfully.
+
+Manual application verification was also performed for the listed user journeys, including successful AI generation, navigation, database updates, follow-up chat, and simulated API failure handling.
+
+This report reflects the tests and checks performed as of 14 December 2026.
